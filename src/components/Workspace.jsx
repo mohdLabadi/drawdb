@@ -52,6 +52,7 @@ export default function WorkSpace() {
   const [showSelectDbModal, setShowSelectDbModal] = useState(false);
   const [showRestoreModal, setShowRestoreModal] = useState(false);
   const [selectedDb, setSelectedDb] = useState("");
+  const { tablesCount, relationshipsCount } = useDiagram();
   const { layout, setLayout } = useLayout();
   const { settings } = useSettings();
   const { types, setTypes } = useTypes();
@@ -491,6 +492,10 @@ export default function WorkSpace() {
           <CanvasContextProvider className="h-full w-full">
             <Canvas saveState={saveState} setSaveState={setSaveState} />
           </CanvasContextProvider>
+          <div className="absolute left-4 bottom-4 text-xs px-3 py-2 rounded-md shadow bg-zinc-900/80 text-zinc-100 space-y-0.5 pointer-events-none">
+            <div>Tables: {tablesCount}</div>
+            <div>Relationships: {relationshipsCount}</div>
+          </div>
           {version && (
             <div className="absolute right-8 top-2 space-x-2">
               <Button
