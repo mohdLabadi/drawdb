@@ -24,6 +24,16 @@ import { isRtl } from "../../i18n/utils/rtl";
 import i18n from "../../i18n/i18n";
 import { getCommentHeight, getTableHeight } from "../../utils/utils";
 
+/**
+ * Render an interactive diagram table with header, fields, controls (edit, lock, delete), popovers, and an editor side sheet.
+ *
+ * @param {Object} props
+ * @param {import('./types').TableData} props.tableData - Table model including id, name, fields, position, color, comment, indices, locked, and hidden.
+ * @param {function} props.onPointerDown - Pointer down handler forwarded to the root foreignObject (used for dragging/selection).
+ * @param {function(Object)} props.setHoveredTable - Setter called with { tableId, fieldId } when a field row is hovered or cleared.
+ * @param {function} props.handleGripField - Callback invoked when a field's grip handle is pressed to begin linking.
+ * @param {function(Object)} props.setLinkingLine - Setter to initialize/update the linking line state (start/end coordinates and ids).
+ * @returns {JSX.Element|null} The table's rendered JSX; returns null when the table is hidden.
 export default function Table({
   tableData,
   onPointerDown,
@@ -64,6 +74,14 @@ export default function Table({
       )
     );
   }, [selectedElement, tableData, bulkSelectedElements]);
+
+  const deleteAllFields = () => {
+    if (layout.readOnly) return;
+
+    tableData.fields.forEach((field) => {
+      deleteField(field, tableData.id);
+    });
+  };
 
   const lockUnlockTable = (e) => {
     const locking = !tableData.locked;
@@ -242,6 +260,16 @@ export default function Table({
                             </div>
                           )}
                         </div>
+                        <Button
+                          icon={<IconDeleteStroked />}
+                          type="danger"
+                          block
+                          style={{ marginTop: "8px" }}
+                          onClick={deleteAllFields}
+                          disabled={layout.readOnly}
+                        >
+                          Delete all fields
+                        </Button>
                         <Button
                           icon={<IconDeleteStroked />}
                           type="danger"
